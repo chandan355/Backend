@@ -1,60 +1,261 @@
-import express from 'express';
-import dbConnection from './dbConnect.js';
-const app = express()
-const port = 8000;
 
+ import express from 'express';
+ import mongoose from 'mongoose';
+ import cors from 'cors'
+ import dotenv from 'dotenv'
 
+  dotenv.config();
+const app = express();
+app.use(express.json());
+app.use(cors());
 
+// MongoDB connection
+mongoose.connect(process.env.DBURL)
+  .then(() => console.log("MongoDB Connected"))
+  .catch(err => console.log(err));
 
+// Schema
+const formSchema = new mongoose.Schema({
+  name: String,
+  email: String,
+  address: String,
+  phone: String
+});
 
+// Model
+const FormData = mongoose.model("FormData", formSchema);
 
-
-
-
-
-
-app.use(express.json())
-
-app.get("/student-read",async (req, res) => {
-
-  let myDB=await dbConnection();
-  let studentCollection=myDB.collection("student")
-  let data=await studentCollection.find().toArray()
-  
-  let resobj = {
-    Satus: 1,
-    msg: "Student List",
-   data
-
+// POST route
+app.post("/api/form", async (req, res) => {
+  try {
+    const saved = await FormData.create(req.body);
+    res.json({ success: true, data: saved });
+  } catch (e) {
+    res.status(500).json({ success: false, error: e.message });
   }
-  res.send(resobj)
-})
+});
 
-app.post("/student-insert", async (req, res) => {
-
-  let myDB = await dbConnection();
-  let studentCollection = myDB.collection("student")
-  // let obj={
-  //   sName:req.body.sName,
-  //   sEmail:req.body.sEmail
-
-  // }
-
-  const { Name, Email } = req.body
-  let obj = { Name, Email }
-
-  console.log(obj)
+// Start server
+app.listen(process.env.PORT, () =>{});
 
 
-  let insertRes = await studentCollection.insertOne(obj)
 
-  let resobj = {
-    Satus: 1,
-    msg: "Data insert",
-    insertRes
 
-  }
-  res.send(resobj)
-})
-app.listen(port, () => {
-})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ // import express from 'express';
+// import mongoose from 'mongoose';
+// import dotenv, { config } from 'dotenv';
+// import User from './Model/user.js';
+
+
+// dotenv.config();
+// const app = express()
+
+
+// app.use(express.json())
+
+// app.post("/api/student",(req,res)=>
+// {
+
+//   const {sName,sEmail,sPhone,sMessage}=req.body
+// let model= new User(
+
+//   {
+//     name:sName,
+//     email:sEmail,
+//     message:sMessage,
+//     phone:sPhone
+//   }
+// )
+ 
+// model.save()
+// res.send(model)
+// })
+
+
+// mongoose.connect(process.env.DBURL).then(()=>
+// {
+//   console.log("coonect to mogodb")
+// })
+// app.listen(process.env.PORT,()=>
+// {
+//   console.log("server is runing on port"+process.env.PORT)
+// })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

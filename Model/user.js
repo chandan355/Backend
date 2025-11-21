@@ -1,7 +1,7 @@
 import mongoose  from "mongoose";                                                                                     
 
 const userSchema= new mongoose.Schema({
-    username:{
+    name:{
         type:String,
         required:true,
         unique:true,
@@ -10,17 +10,24 @@ const userSchema= new mongoose.Schema({
     email:
     {
         type:String,
-        require:true,
+        required:true,
         unique:true,
 
     },
 
-    password:
+    message:
+    {
+        type:String,
+        require:true
+    },
+
+     phone:
     {
         type:String,
         require:true
     }
 })
 
+ const User= mongoose.model("mongoose",userSchema)
 
-export const User= mongoose.model("user",userSchema)
+export default User;
